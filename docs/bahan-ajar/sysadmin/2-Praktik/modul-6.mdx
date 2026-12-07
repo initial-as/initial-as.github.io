@@ -1,0 +1,851 @@
+---
+title: "6. Monitoring, Troubleshooting, dan Maintenance Server"
+---
+
+# Monitoring, Troubleshooting, dan Maintenance Server
+
+## 1. Identitas Praktikum
+
+| Komponen             | Keterangan                                               |
+| -------------------- | -------------------------------------------------------- |
+| Program Studi        | Pendidikan Teknologi Informasi                           |
+| Mata Kuliah          | Administrator Sistem                                     |
+| Pertemuan            | 6                                                        |
+| Topik Praktikum      | Monitoring, Troubleshooting, dan Maintenance Server      |
+| Alokasi Waktu        | 170 menit                                                |
+| Sistem Operasi       | Ubuntu Server LTS atau Debian                            |
+| Lingkungan Praktikum | Oracle VirtualBox                                               |
+| Perangkat Lunak      | htop, systemd, journalctl, curl, dig, dan utilitas Linux |
+| Bentuk Praktikum     | Individu atau kelompok kecil                             |
+
+## 2. Deskripsi Praktikum
+
+Praktikum ini membahas kegiatan pemantauan, identifikasi masalah, penanganan gangguan, dan pemeliharaan server Linux. Mahasiswa akan memeriksa penggunaan sumber daya sistem, memantau layanan yang berjalan, menganalisis log, serta melakukan simulasi troubleshooting terhadap beberapa permasalahan yang umum terjadi pada server.
+
+Praktikum dilaksanakan dengan melanjutkan server yang telah dikonfigurasi pada pertemuan sebelumnya. Server tersebut telah memiliki beberapa layanan, seperti SSH, Samba, DNS, DHCP (apabila digunakan), dan Apache. Mahasiswa akan memeriksa kondisi layanan tersebut untuk memastikan server dapat beroperasi sesuai kebutuhan.
+
+Melalui praktikum ini, mahasiswa diharapkan mampu menerapkan prosedur monitoring dan troubleshooting secara sistematis. Mahasiswa juga akan mempelajari pentingnya pemeliharaan berkala untuk menjaga ketersediaan, stabilitas, dan kinerja server.
+
+## 3. Capaian Pembelajaran Praktikum
+
+Setelah menyelesaikan praktikum ini, mahasiswa diharapkan mampu:
+
+1. Memantau penggunaan sumber daya server, meliputi CPU, memori, penyimpanan, dan jaringan.
+2. Memeriksa status dan kinerja layanan server.
+3. Mengidentifikasi permasalahan berdasarkan informasi log sistem.
+4. Melakukan troubleshooting terhadap gangguan layanan jaringan dan aplikasi.
+5. Menggunakan utilitas Linux untuk menganalisis kondisi server.
+6. Melakukan tindakan pemeliharaan sistem secara berkala.
+7. Mengevaluasi kondisi server berdasarkan hasil monitoring dan pengujian.
+8. Menyusun dokumentasi hasil monitoring, troubleshooting, dan maintenance server.
+
+## 4. Kompetensi yang Relevan
+
+Praktikum ini berkaitan dengan kompetensi administrator sistem, khususnya:
+
+1. Melakukan monitoring terhadap kinerja sistem server.
+2. Mengidentifikasi dan menganalisis gangguan pada sistem operasi server.
+3. Melakukan troubleshooting terhadap layanan server.
+4. Melakukan pemeliharaan sistem operasi dan layanan server.
+5. Mengevaluasi ketersediaan dan kinerja layanan.
+6. Mendokumentasikan hasil pemantauan dan penanganan gangguan.
+
+## 5. Dasar Teori
+
+### 5.1. Server Monitoring
+
+Server monitoring merupakan proses pemantauan kondisi dan kinerja server secara berkala untuk memastikan sistem berjalan sesuai kebutuhan. Beberapa aspek yang perlu dipantau meliputi:
+
+- **CPU Usage:** tingkat penggunaan prosesor oleh sistem dan proses yang berjalan.
+- **Memory Usage:** penggunaan RAM dan swap.
+- **Disk Usage:** kapasitas penyimpanan yang telah digunakan dan yang masih tersedia.
+- **Network Activity:** aktivitas komunikasi jaringan, termasuk koneksi masuk dan keluar.
+- **Service Status:** kondisi layanan yang berjalan pada server.
+- **System Load:** tingkat beban kerja sistem dalam periode tertentu.
+
+Monitoring membantu administrator mengetahui perubahan kondisi server dan mendeteksi potensi gangguan sebelum berdampak pada pengguna.
+
+### 5.2. Monitoring Penggunaan Sumber Daya
+
+Linux menyediakan berbagai perintah untuk memantau penggunaan sumber daya server.
+
+| Perintah     | Fungsi                                                      |
+| ------------ | ----------------------------------------------------------- |
+| `top`        | Memantau proses dan penggunaan sumber daya secara real-time |
+| `htop`       | Menampilkan informasi proses dengan antarmuka interaktif    |
+| `free -h`    | Memeriksa penggunaan memori                                 |
+| `df -h`      | Memeriksa penggunaan kapasitas disk                         |
+| `du -sh`     | Memeriksa ukuran direktori                                  |
+| `uptime`     | Menampilkan waktu aktif dan system load                     |
+| `vmstat`     | Menampilkan statistik memori, proses, dan sistem            |
+| `ip -s link` | Menampilkan statistik antarmuka jaringan                    |
+
+Perintah tersebut dapat digunakan untuk mengetahui apakah server mengalami penggunaan sumber daya yang berlebihan.
+
+### 5.3. Monitoring Layanan Server
+
+Layanan server umumnya dikelola menggunakan systemd. Administrator dapat memeriksa status, menjalankan, menghentikan, dan memulai ulang layanan menggunakan perintah `systemctl`. Beberapa perintah yang sering digunakan:
+
+```
+systemctl status nama_layanan
+systemctl is-active nama_layanan
+sudo systemctl start nama_layanan
+sudo systemctl stop nama_layanan
+sudo systemctl restart nama_layanan
+sudo systemctl enable nama_layanan
+```
+
+Perintah `restart` dapat digunakan ketika layanan perlu dimulai ulang, sedangkan `enable` digunakan agar layanan dijalankan secara otomatis ketika sistem melakukan booting.
+
+### 5.4. System Log dan Journal
+
+Log merupakan catatan aktivitas sistem dan layanan yang dapat digunakan untuk menganalisis gangguan. Pada sistem Linux yang menggunakan systemd, administrator dapat memanfaatkan `journalctl` untuk membaca log. Contoh penggunaan:
+
+```
+sudo journalctl -n 50
+sudo journalctl -p warning
+sudo journalctl -u apache2
+sudo journalctl -u ssh
+sudo journalctl --since today
+```
+
+Selain itu, beberapa layanan menyimpan log pada direktori `/var/log/`.
+
+Contoh:
+
+| Lokasi              | Keterangan                                  |
+| ------------------- | ------------------------------------------- |
+| `/var/log/syslog`   | Catatan aktivitas sistem pada Debian/Ubuntu |
+| `/var/log/auth.log` | Aktivitas autentikasi                       |
+| `/var/log/apache2/` | Log Apache                                  |
+| `journalctl`        | Log layanan dan sistem melalui systemd      |
+
+### 5.5. Troubleshooting Server
+
+Troubleshooting merupakan proses sistematis untuk mengidentifikasi penyebab gangguan dan melakukan tindakan perbaikan. Tahapan umum troubleshooting meliputi:
+
+1. Mengidentifikasi gejala atau permasalahan.
+2. Mengumpulkan informasi terkait kondisi sistem.
+3. Menganalisis kemungkinan penyebab.
+4. Menentukan tindakan perbaikan.
+5. Melakukan pengujian setelah perbaikan.
+6. Mendokumentasikan hasil penanganan.
+
+Sebagai contoh, apabila website tidak dapat diakses, administrator perlu memeriksa status Apache, konfigurasi DNS, alamat IP server, port yang digunakan, serta aturan firewall.
+
+### 5.6. Network Troubleshooting
+
+Gangguan jaringan dapat menyebabkan layanan server tidak dapat diakses meskipun layanan tersebut berjalan dengan normal. Beberapa utilitas yang dapat digunakan untuk pemeriksaan jaringan:
+
+| Perintah     | Fungsi                            |
+| ------------ | --------------------------------- |
+| `ip address` | Memeriksa alamat IP               |
+| `ip route`   | Memeriksa tabel routing           |
+| `ping`       | Menguji konektivitas jaringan     |
+| `ss -tulpn`  | Memeriksa port yang digunakan     |
+| `dig`        | Memeriksa resolusi DNS            |
+| `curl`       | Menguji respons layanan HTTP      |
+| `traceroute` | Melihat jalur komunikasi jaringan |
+
+### 5.7. Server Maintenance
+
+Server maintenance merupakan kegiatan pemeliharaan untuk menjaga stabilitas, keamanan, dan ketersediaan layanan. Beberapa kegiatan pemeliharaan server meliputi:
+
+1. Memeriksa penggunaan CPU, RAM, dan disk.
+2. Memeriksa status layanan.
+3. Melakukan pembaruan paket.
+4. Memeriksa log sistem.
+5. Menghapus file sementara yang tidak diperlukan dengan prosedur yang aman.
+6. Memeriksa konfigurasi jaringan dan firewall.
+7. Memastikan layanan penting berjalan dengan baik.
+8. Melakukan dokumentasi dan evaluasi kondisi server.
+
+Maintenance perlu dilakukan secara terencana agar perubahan konfigurasi tidak mengganggu layanan yang sedang digunakan.
+
+## 6. Alat dan Bahan Praktikum
+
+Perangkat dan bahan yang diperlukan:
+
+1. Komputer atau laptop dengan VirtualBox.
+2. Virtual Machine server dari praktikum pertemuan 2.
+3. Sistem operasi Ubuntu Server LTS atau Debian.
+4. Koneksi jaringan antara host dan virtual machine.
+5. Terminal Linux atau SSH client.
+6. Layanan OpenSSH.
+7. Layanan Apache2.
+8. Layanan Samba.
+9. Layanan BIND9.
+10. Layanan DHCP apabila digunakan pada praktikum sebelumnya.
+11. Utilitas monitoring dan troubleshooting Linux.
+12. Browser web untuk menguji akses layanan.
+
+## 7. Keselamatan dan Ketentuan Praktikum
+
+Sebelum memulai praktikum, mahasiswa wajib memperhatikan ketentuan berikut:
+
+1. Gunakan virtual machine yang telah dikonfigurasi pada praktikum sebelumnya.
+2. Buat snapshot virtual machine sebelum melakukan perubahan konfigurasi.
+3. Pastikan mahasiswa memiliki akses administrator ke server.
+4. Hindari menghentikan layanan yang masih dibutuhkan oleh sistem.
+5. Jangan menghapus file log atau file konfigurasi tanpa memahami fungsinya.
+6. Lakukan simulasi gangguan hanya pada lingkungan virtual machine praktikum.
+7. Dokumentasikan kondisi server sebelum dan sesudah troubleshooting.
+8. Pastikan setiap perubahan konfigurasi diuji untuk menghindari gangguan terhadap layanan lain.
+
+## 8. Langkah-Langkah Praktikum
+
+Praktikum dilakukan secara bertahap dengan melanjutkan server yang telah dikonfigurasi pada pertemuan sebelumnya.
+
+### 8.1. Pemeriksaan Kondisi Awal Server (15 Menit)
+
+Pada tahap ini, mahasiswa melakukan pemeriksaan awal untuk mengetahui kondisi server sebelum kegiatan monitoring dan troubleshooting.
+
+**Langkah kerja:**
+
+1. Jalankan virtual machine server.
+2. Login menggunakan akun administrator.
+3. Periksa informasi sistem:
+
+   ```
+   hostnamectl
+   cat /etc/os-release
+   uptime
+   ```
+
+4. Periksa konfigurasi jaringan:
+
+   ```
+   ip -br address
+   ip route
+   ```
+
+5. Periksa layanan utama:
+
+   ```
+   systemctl is-active ssh
+   systemctl is-active smbd
+   systemctl is-active bind9
+   systemctl is-active apache2
+   ```
+
+6. Periksa port yang sedang digunakan:
+
+   ```
+   sudo ss -tulpn
+   ```
+
+7. Periksa status firewall:
+
+   ```
+   sudo ufw status verbose
+   ```
+
+8. Catat hasil pemeriksaan awal.
+
+**Hasil yang diharapkan:** Mahasiswa memperoleh gambaran kondisi awal server, termasuk informasi sistem, jaringan, layanan aktif, port yang digunakan, dan status firewall.
+
+#### 8.2. Monitoring Penggunaan Sumber Daya Server (25 Menit)
+
+Tahap ini bertujuan memeriksa penggunaan sumber daya perangkat keras pada server.
+
+**Langkah kerja:**
+
+1. Periksa penggunaan CPU dan memori secara real-time:
+
+   ```
+   top
+   ```
+
+2. Jika ingin menggunakan antarmuka monitoring yang lebih interaktif, instal `htop`:
+
+   ```
+   sudo apt update
+   sudo apt install htop -y
+   ```
+
+3. Jalankan:
+
+   ```
+   htop
+   ```
+
+4. Perhatikan informasi berikut:
+   - Persentase penggunaan CPU.
+   - Penggunaan RAM.
+   - Penggunaan swap.
+   - Jumlah proses yang berjalan.
+   - Proses yang menggunakan sumber daya paling besar.
+
+5. Periksa penggunaan memori:
+
+   ```
+   free -h
+   ```
+
+6. Periksa penggunaan kapasitas penyimpanan:
+
+   ```
+   df -h
+   ```
+
+7. Periksa ukuran beberapa direktori penting:
+
+   ```
+   sudo du -sh /var/log
+   sudo du -sh /var/www
+   sudo du -sh /home
+   ```
+
+8. Periksa statistik penggunaan sistem:
+
+   ```
+   uptime
+   vmstat 1 5
+   ```
+
+9. Catat hasil pemeriksaan dalam tabel berikut.
+
+   | No. | Komponen          | Hasil Pemeriksaan | Keterangan |
+   | --- | ----------------- | ----------------- | ---------- |
+   | 1   | Penggunaan CPU    |                   |            |
+   | 2   | Penggunaan RAM    |                   |            |
+   | 3   | Penggunaan Swap   |                   |            |
+   | 4   | Kapasitas Disk    |                   |            |
+   | 5   | System Load       |                   |            |
+   | 6   | Ukuran `/var/log` |                   |            |
+
+**Hasil yang diharapkan:** Mahasiswa mampu membaca informasi penggunaan sumber daya server dan mengidentifikasi kondisi yang berpotensi menyebabkan penurunan kinerja.
+
+### 8.3. Monitoring Layanan dan Aktivitas Jaringan (20 Menit)
+
+Tahap ini bertujuan memeriksa kondisi layanan serta aktivitas jaringan pada server.
+
+**Langkah kerja:**
+
+1. Periksa daftar layanan yang sedang berjalan:
+
+   ```
+   systemctl --type=service --state=running
+   ```
+
+2. Periksa status layanan utama:
+
+   ```
+   sudo systemctl status ssh
+   sudo systemctl status smbd
+   sudo systemctl status bind9
+   sudo systemctl status apache2
+   ```
+
+3. Periksa port yang sedang digunakan:
+
+   ```
+   sudo ss -tulpn
+   ```
+
+4. Periksa statistik antarmuka jaringan:
+
+   ```
+   ip -s link
+   ```
+
+5. Periksa koneksi jaringan:
+
+   ```
+   ping -c 4 127.0.0.1
+   ```
+
+6. Jika tersedia komputer klien dalam jaringan yang sama, lakukan pengujian konektivitas ke alamat IP server:
+
+   ```
+   ping -c 4 alamat_ip_server
+   ```
+
+7. Periksa resolusi DNS:
+
+   ```
+   dig @127.0.0.1 server.pti.test
+   ```
+
+8. Uji layanan web:
+
+   ```
+   curl -I http://alamat_ip_server
+   ```
+
+9. Catat hasil pemeriksaan layanan dan jaringan.
+
+**Hasil yang diharapkan:** Mahasiswa mampu memeriksa status layanan, port, dan konektivitas jaringan untuk memastikan server dapat berkomunikasi dengan perangkat lain.
+
+### 8.4. Pemeriksaan dan Analisis Log Sistem (20 Menit)
+
+Tahap ini bertujuan mengidentifikasi informasi yang dapat digunakan untuk mengetahui penyebab gangguan pada server.
+
+**Langkah kerja:**
+
+1. Tampilkan 50 baris log sistem terakhir:
+
+   ```
+   sudo journalctl -n 50
+   ```
+
+2. Tampilkan log dengan tingkat prioritas warning atau lebih tinggi:
+
+   ```
+   sudo journalctl -p warning
+   ```
+
+3. Periksa log layanan SSH:
+
+   ```
+   sudo journalctl -u ssh -n 30
+   ```
+
+4. Periksa log layanan Apache:
+
+   ```
+   sudo journalctl -u apache2 -n 30
+   ```
+
+5. Periksa log autentikasi:
+
+   ```
+   sudo tail -n 30 /var/log/auth.log
+   ```
+
+6. Periksa log Apache:
+
+   ```
+   sudo tail -n 30 /var/log/apache2/access.log
+   sudo tail -n 30 /var/log/apache2/error.log
+   ```
+
+7. Jika layanan BIND9 digunakan, periksa lognya:
+
+   ```
+   sudo journalctl -u bind9 -n 30
+   ```
+
+8. Identifikasi informasi yang berkaitan dengan:
+   - Kegagalan menjalankan layanan.
+   - Kesalahan konfigurasi.
+   - Kegagalan autentikasi.
+   - Kesalahan akses website.
+   - Gangguan komunikasi jaringan.
+
+9. Catat minimal tiga informasi penting yang ditemukan dari log.
+
+**Hasil yang diharapkan:** Mahasiswa mampu membaca log sistem dan mengidentifikasi informasi yang dapat membantu proses troubleshooting.
+
+### 8.5. Simulasi Troubleshooting Layanan Server (30 Menit)
+
+Pada tahap ini, mahasiswa melakukan simulasi gangguan layanan dan menerapkan langkah troubleshooting untuk mengembalikan layanan ke kondisi normal. Simulasi dilakukan pada virtual machine praktikum, bukan pada server produksi.
+
+**Catatan pelaksanaan:** Simulasi troubleshooting pada bagian ini dapat dibagi kepada beberapa kelompok. Setiap kelompok menangani satu kasus gangguan, kemudian mempresentasikan gejala, proses identifikasi, penyebab, tindakan perbaikan, dan hasil pengujian. Dengan demikian, mahasiswa tidak hanya menghafal perintah Linux, tetapi juga memahami alur berpikir seorang administrator sistem ketika menghadapi gangguan server.
+
+**Kasus 1: Layanan Apache Tidak Berjalan**
+
+1. Periksa status Apache:
+
+   ```
+   sudo systemctl status apache2
+   ```
+
+2. Jika layanan tidak aktif, periksa log:
+
+   ```
+   sudo journalctl -u apache2 -n 30
+   ```
+
+3. Periksa validitas konfigurasi Apache:
+
+   ```
+   sudo apache2ctl configtest
+   ```
+
+4. Jika konfigurasi valid, jalankan kembali layanan:
+
+   ```
+   sudo systemctl start apache2
+   ```
+
+5. Periksa status layanan:
+
+   ```
+   systemctl is-active apache2
+   ```
+
+6. Uji akses website:
+
+   ```
+   curl -I http://alamat_ip_server
+   ```
+
+**Kasus 2: Website Tidak Dapat Diakses**
+
+1. Periksa status Apache:
+
+   ```
+   systemctl is-active apache2
+   ```
+
+2. Periksa apakah port 80 sedang digunakan:
+
+   ```
+   sudo ss -tulpn | grep ':80'
+   ```
+
+3. Periksa aturan firewall:
+
+   ```
+   sudo ufw status
+   ```
+
+4. Pastikan port HTTP diizinkan:
+
+   ```
+   sudo ufw allow 80/tcp
+   ```
+
+5. Periksa resolusi nama domain jika website diakses menggunakan domain:
+
+   ```
+   dig web.pti.test
+   ```
+
+6. Uji akses menggunakan alamat IP:
+
+   ```
+   curl -I http://alamat_ip_server
+   ```
+
+7. Uji akses menggunakan nama domain:
+
+   ```
+   curl -I http://web.pti.test
+   ```
+
+8. Bandingkan hasil pengujian untuk mengetahui apakah gangguan berasal dari layanan web, firewall, atau DNS.
+
+**Kasus 3: Layanan DNS Tidak Memberikan Resolusi**
+
+1. Periksa status BIND9:
+
+   ```
+   sudo systemctl status bind9
+   ```
+
+2. Periksa konfigurasi BIND9:
+
+   ```
+   sudo named-checkconf
+   ```
+
+3. Periksa resolusi domain:
+
+   ```
+   dig @127.0.0.1 web.pti.test
+   ```
+
+4. Jika layanan tidak aktif, periksa log:
+
+   ```
+   sudo journalctl -u bind9 -n 30
+   ```
+
+5. Apabila ditemukan kesalahan konfigurasi, lakukan perbaikan berdasarkan informasi pada log dan hasil pemeriksaan konfigurasi.
+
+6. Setelah perbaikan, periksa kembali konfigurasi:
+
+   ```
+   sudo named-checkconf
+   ```
+
+7. Jika konfigurasi valid, mulai ulang layanan:
+
+   ```
+   sudo systemctl restart bind9
+   ```
+
+8. Uji kembali resolusi DNS.
+
+**Kasus 4: Layanan SSH Tidak Dapat Diakses**
+
+1. Periksa status SSH:
+
+   ```
+   sudo systemctl status ssh
+   ```
+
+2. Periksa apakah port 22 sedang digunakan:
+
+   ```
+   sudo ss -tulpn | grep ':22'
+   ```
+
+3. Periksa konfigurasi SSH:
+
+   ```
+   sudo sshd -t
+   ```
+
+4. Periksa aturan firewall:
+
+   ```
+   sudo ufw status
+   ```
+
+5. Pastikan port SSH diizinkan:
+
+   ```
+   sudo ufw allow 22/tcp
+   ```
+
+6. Periksa log autentikasi:
+
+   ```
+   sudo journalctl -u ssh -n 30
+   ```
+
+7. Lakukan pengujian koneksi kembali menggunakan akun yang diizinkan.
+
+**Hasil yang diharapkan:** Mahasiswa mampu melakukan troubleshooting secara sistematis berdasarkan gejala, status layanan, konfigurasi, firewall, dan informasi log.
+
+### 8.6. Pemeliharaan Sistem Server (20 Menit)
+
+Tahap ini bertujuan melakukan pemeliharaan dasar untuk menjaga stabilitas dan kinerja server.
+
+**Langkah kerja:**
+
+1. Perbarui daftar paket:
+
+   ```
+   sudo apt update
+   ```
+
+2. Periksa paket yang memiliki pembaruan:
+
+   ```
+   apt list --upgradable
+   ```
+
+3. Lakukan pembaruan paket:
+
+   ```
+   sudo apt upgrade
+   ```
+
+4. Periksa penggunaan penyimpanan:
+
+   ```
+   df -h
+   ```
+
+5. Periksa ukuran direktori log:
+
+   ```
+   sudo du -sh /var/log
+   ```
+
+6. Periksa penggunaan jurnal systemd:
+
+   ```
+   sudo journalctl --disk-usage
+   ```
+
+7. Jika ukuran jurnal perlu dikendalikan, mahasiswa dapat mempelajari mekanisme pengelolaan jurnal menggunakan perintah berikut:
+
+   ```
+   sudo journalctl --vacuum-time=30d
+   ```
+
+   Perintah tersebut menghapus entri jurnal yang lebih lama dari 30 hari. Jalankan hanya setelah memahami kebijakan retensi log dan memastikan log yang diperlukan untuk dokumentasi telah disimpan.
+
+8. Periksa apakah sistem memerlukan restart:
+
+   ```
+   if [ -f /var/run/reboot-required ]; then
+      echo "Sistem memerlukan restart"
+   else
+      echo "Tidak ada indikator restart"
+   fi
+   ```
+
+9. Periksa kembali layanan utama setelah pembaruan:
+
+   ```
+   systemctl is-active ssh
+   systemctl is-active smbd
+   systemctl is-active bind9
+   systemctl is-active apache2
+   ```
+
+10. Catat kegiatan pemeliharaan yang telah dilakukan.
+
+**Hasil yang diharapkan:** Mahasiswa mampu melakukan pemeliharaan dasar, memeriksa kebutuhan pembaruan sistem, serta memastikan layanan tetap berjalan setelah proses maintenance.
+
+#### 8.7. Evaluasi Kondisi Server dan Dokumentasi (20 Menit)
+
+Tahap terakhir dilakukan untuk mengevaluasi kondisi server setelah proses monitoring, troubleshooting, dan maintenance.
+
+**Langkah kerja:**
+
+1. Periksa kembali penggunaan CPU dan memori:
+
+   ```
+   free -h
+   uptime
+   ```
+
+2. Periksa penggunaan disk:
+
+   ```
+   df -h
+   ```
+
+3. Periksa status seluruh layanan utama:
+
+   ```
+   systemctl is-active ssh
+   systemctl is-active smbd
+   systemctl is-active bind9
+   systemctl is-active apache2
+   ```
+
+4. Periksa status firewall:
+
+   ```
+   sudo ufw status verbose
+   ```
+
+5. Periksa port yang terbuka:
+
+   ```
+   sudo ss -tulpn
+   ```
+
+6. Lakukan pengujian konektivitas jaringan.
+7. Lakukan pengujian akses website menggunakan browser atau `curl`.
+8. Periksa kembali log untuk memastikan tidak terdapat kesalahan baru setelah tindakan perbaikan.
+9. Dokumentasikan hasil evaluasi dalam tabel berikut.
+
+   | No. | Komponen        | Kondisi Sebelum | Tindakan | Kondisi Sesudah |
+   | --- | --------------- | --------------- | -------- | --------------- |
+   | 1   | Penggunaan CPU  |                 |          |                 |
+   | 2   | Penggunaan RAM  |                 |          |                 |
+   | 3   | Penggunaan Disk |                 |          |                 |
+   | 4   | Layanan SSH     |                 |          |                 |
+   | 5   | Layanan Samba   |                 |          |                 |
+   | 6   | Layanan DNS     |                 |          |                 |
+   | 7   | Layanan Apache  |                 |          |                 |
+   | 8   | Firewall        |                 |          |                 |
+
+**Hasil yang diharapkan:** Mahasiswa mampu mengevaluasi kondisi server setelah kegiatan monitoring dan maintenance serta menyusun dokumentasi hasil troubleshooting.
+
+## 9. Tugas Praktikum
+
+Setelah menyelesaikan seluruh tahapan praktikum, mahasiswa diberikan tugas sebagai berikut:
+
+1. Lakukan monitoring penggunaan CPU, RAM, disk, dan system load pada server.
+2. Identifikasi tiga proses yang menggunakan sumber daya paling besar. Jelaskan fungsi proses tersebut.
+3. Periksa status seluruh layanan utama yang telah dikonfigurasi pada pertemuan sebelumnya.
+4. Analisis minimal tiga informasi penting dari log sistem atau log layanan.
+5. Lakukan simulasi troubleshooting terhadap salah satu layanan server. Dokumentasikan gejala, proses identifikasi masalah, tindakan perbaikan, dan hasil pengujian.
+6. Lakukan pemeliharaan sistem dengan memeriksa pembaruan paket dan penggunaan kapasitas penyimpanan.
+7. Buat rekomendasi pemeliharaan server secara berkala berdasarkan hasil monitoring.
+
+## 10. Pertanyaan Analisis
+
+Jawablah pertanyaan berikut berdasarkan hasil praktikum dan pemahaman terhadap konsep monitoring, troubleshooting, dan maintenance server.
+
+1. Mengapa administrator sistem perlu melakukan monitoring server secara berkala?
+2. Apa perbedaan antara monitoring penggunaan CPU, RAM, dan disk?
+3. Bagaimana administrator mengetahui bahwa server mengalami beban kerja yang tinggi?
+4. Apa fungsi perintah `top`, `htop`, dan `free -h` dalam proses monitoring?
+5. Mengapa pemeriksaan log penting dilakukan sebelum mengambil tindakan perbaikan?
+6. Apa perbedaan antara `systemctl status` dan `systemctl is-active`?
+7. Jika layanan Apache tidak berjalan, langkah pemeriksaan apa saja yang sebaiknya dilakukan sebelum memulai ulang layanan?
+8. Mengapa website dapat gagal diakses meskipun layanan Apache berstatus aktif?
+9. Bagaimana cara membedakan gangguan yang disebabkan oleh DNS, firewall, dan layanan web?
+10. Apa risiko jika administrator menghapus file log secara langsung untuk mengatasi penggunaan disk yang tinggi?
+11. Mengapa pembaruan sistem perlu dilakukan secara terencana dan tidak sembarangan?
+12. Bagaimana administrator menentukan prioritas penanganan ketika beberapa layanan server mengalami gangguan secara bersamaan?
+
+## 11. Format Laporan Praktikum
+
+Laporan praktikum disusun secara sistematis dengan struktur berikut:
+
+1. **Halaman Judul**
+   - Nama praktikum.
+   - Nama mata kuliah.
+   - Nama dan NIM mahasiswa.
+   - Program studi.
+   - Tanggal pelaksanaan.
+2. **Tujuan Praktikum**
+   - Menjelaskan tujuan kegiatan praktikum.
+3. **Dasar Teori**
+   - Server monitoring.
+   - Monitoring penggunaan sumber daya.
+   - Monitoring layanan.
+   - Troubleshooting.
+   - System log.
+   - Server maintenance.
+4. **Alat dan Bahan**
+   - Perangkat keras dan perangkat lunak yang digunakan.
+5. **Langkah Kerja**
+   - Menjelaskan setiap tahapan praktikum.
+   - Menyertakan perintah yang digunakan.
+   - Menyertakan tangkapan layar hasil pemeriksaan.
+6. **Hasil dan Pembahasan**
+   - Hasil monitoring sumber daya server.
+   - Hasil pemeriksaan layanan dan jaringan.
+   - Hasil analisis log.
+   - Hasil simulasi troubleshooting.
+   - Hasil pemeliharaan sistem.
+   - Evaluasi kondisi server sebelum dan sesudah tindakan.
+7. **Jawaban Pertanyaan Analisis**
+   - Jawaban seluruh pertanyaan pada bagian 10.
+8. **Kesimpulan**
+   - Menjelaskan hasil dan pemahaman yang diperoleh dari praktikum.
+
+## 12. Kriteria Penilaian
+
+| No. | Komponen Penilaian                         | Bobot    |
+| --- | ------------------------------------------ | -------- |
+| 1   | Monitoring penggunaan sumber daya server   | 15%      |
+| 2   | Pemeriksaan layanan dan aktivitas jaringan | 15%      |
+| 3   | Analisis log sistem dan layanan            | 15%      |
+| 4   | Pelaksanaan troubleshooting dan pengujian  | 25%      |
+| 5   | Pemeliharaan sistem server                 | 10%      |
+| 6   | Evaluasi dan dokumentasi hasil praktikum   | 15%      |
+| 7   | Jawaban pertanyaan analisis                | 5%       |
+|     | **Total**                                  | **100%** |
+
+## 13. Indikator Keberhasilan
+
+Praktikum dinyatakan berhasil apabila mahasiswa mampu:
+
+1. Melakukan monitoring penggunaan CPU, RAM, disk, dan jaringan.
+2. Mengidentifikasi layanan yang berjalan dan layanan yang mengalami gangguan.
+3. Membaca log sistem untuk memperoleh informasi terkait permasalahan server.
+4. Melakukan troubleshooting terhadap gangguan layanan berdasarkan prosedur yang sistematis.
+5. Melakukan pembaruan dan pemeliharaan dasar sistem server.
+6. Memastikan layanan utama tetap berfungsi setelah proses troubleshooting dan maintenance.
+7. Menyusun dokumentasi serta rekomendasi pemeliharaan server.
+
+## 14. Keterkaitan dengan Praktikum Berikutnya
+
+Pada pertemuan 7, mahasiswa akan melaksanakan **Backup, Restore, Evaluasi, dan Presentasi Proyek Server** sebagai tahap akhir dari rangkaian praktikum Administrator Sistem.
+
+Pada pertemuan tersebut, mahasiswa akan melakukan pencadangan konfigurasi dan data server, menguji proses pemulihan, mengevaluasi keseluruhan implementasi server, serta mempresentasikan hasil proyek yang telah dikembangkan sejak pertemuan 1.
+
+Hasil monitoring dan dokumentasi troubleshooting pada praktikum ini akan menjadi salah satu bahan evaluasi untuk menentukan kesiapan server sebelum dilakukan proses backup dan restore.
+
+## 15. Referensi
+
+1. Ubuntu. *Ubuntu Server Documentation*. [https://documentation.ubuntu.com/server/](https://documentation.ubuntu.com/server/)
+2. Debian Project. *Debian Administrator's Handbook*. [https://www.debian.org/doc/](https://www.debian.org/doc/)
+3. systemd. *systemd and journalctl Manual Pages*. [https://www.freedesktop.org/software/systemd/man/](https://www.freedesktop.org/software/systemd/man/)
+4. Linux man-pages project. *Linux Manual Pages*. [https://man7.org/linux/man-pages/](https://man7.org/linux/man-pages/)
+5. Apache Software Foundation. *Apache HTTP Server Documentation*. [https://httpd.apache.org/docs/](https://httpd.apache.org/docs/)
+6. BIND 9. *BIND 9 Administrator Reference Manual*. [https://bind9.readthedocs.io/](https://bind9.readthedocs.io/)
