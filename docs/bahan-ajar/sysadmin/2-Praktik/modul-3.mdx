@@ -291,16 +291,25 @@ DNS server dan DHCP server memerlukan alamat IP yang tetap agar klien dapat meng
    sudo nano /etc/netplan/00-installer-config.yaml
    ```
 
-   Sesuaikan konfigurasi interface jaringan praktikum. Contoh berikut menggunakan interface `enp0s8`:
+   Sesuaikan konfigurasi interface jaringan praktikum. Contoh berikut menggunakan interface `enp0s8`, yaitu adapter 2 yang terhubung ke jaringan host-only di VirtualBox:
 
-   ```
+   ```yaml title="/etc/netplan/00-installer-config.yaml"
+   # This is the network config written by 'subiquity'
    network:
-   version: 2
-   ethernets:
+      ethernets:
+      enp0s3:
+         dhcp4: true
+         dhcp6: true
+         match:
+            macaddress: 08:00:27:2a:81:ec
+         set-name: enp0s3
+      // highlight-start
       enp0s8:
          dhcp4: false
          addresses:
          - 192.168.56.10/24
+      // highlight-end
+      version: 2
    ```
 
    Jika server masih memerlukan koneksi internet melalui adapter lain, pertahankan konfigurasi adapter tersebut. Jangan mengganti seluruh konfigurasi jaringan tanpa memeriksa konfigurasi awal.
@@ -424,11 +433,11 @@ Pada tahap ini, mahasiswa akan menginstalasi dan mengonfigurasi BIND9 sebagai DN
    ```
    $TTL 604800
    @   IN  SOA server.sysadmin.test. admin.sysadmin.test. (
-         2026110701
-         604800
-         86400
-         2419200
-         604800
+         2026110701 ; Serial
+         604800     ; Refresh (7 days)
+         86400      ; Retry (24 hours)
+         2419200    ; Expire (28 days)
+         604800     ; Negative caching TTL (7 days)
    )
 
    @       IN  NS  server.sysadmin.test.
