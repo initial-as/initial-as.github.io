@@ -38,9 +38,35 @@ const config = {
   // useful metadata like html lang. For example, if your site is Chinese, you
   // may want to replace "en" with "zh-Hans".
   i18n: {
-    defaultLocale: 'en',
-    locales: ['en'],
+    defaultLocale: 'id',
+    locales: ['id'],
   },
+
+  headTags: [
+    {
+      tagName: 'link',
+      attributes: {rel: 'preconnect', href: 'https://fonts.googleapis.com'},
+    },
+    {
+      tagName: 'link',
+      attributes: {rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: 'anonymous'},
+    },
+    {
+      tagName: 'link',
+      attributes: {
+        rel: 'stylesheet',
+        href: 'https://fonts.googleapis.com/css2?family=Fira+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Space+Grotesk:wght@500;600;700&display=swap',
+      },
+    },
+    {
+      tagName: 'meta',
+      attributes: {name: 'theme-color', media: '(prefers-color-scheme: light)', content: '#f7f6f3'},
+    },
+    {
+      tagName: 'meta',
+      attributes: {name: 'theme-color', media: '(prefers-color-scheme: dark)', content: '#1e1e1e'},
+    },
+  ],
 
   stylesheets: [
     {
@@ -95,7 +121,7 @@ const config = {
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
       // Replace with your project's social card
-      image: 'img/docusaurus-social-card.jpg',
+      image: 'img/social-card.jpg',
       colorMode: {
         respectPrefersColorScheme: true,
       },
@@ -104,6 +130,8 @@ const config = {
         logo: {
           alt: 'Logo',
           src: 'img/as-logo.png',
+          width: 32,
+          height: 32,
         },
         items: [
           {
@@ -153,20 +181,13 @@ const config = {
             ],
           },
           {
-            title: 'Docusaurus',
+            title: 'Mata Kuliah',
             items: [
-              {
-                label: 'Stack Overflow',
-                href: 'https://stackoverflow.com/questions/tagged/docusaurus',
-              },
-              {
-                label: 'Discord',
-                href: 'https://discordapp.com/invite/docusaurus',
-              },
-              {
-                label: 'X',
-                href: 'https://x.com/docusaurus',
-              },
+              {label: 'Pemrograman Berorientasi Objek', to: '/docs/category/pemrograman-berorientasi-objek'},
+              {label: 'Pemrograman Web Dasar', to: '/docs/category/pemrograman-web-dasar'},
+              {label: 'Administrasi Sistem', to: '/docs/category/administrasi-dan-pemeliharaan-sistem'},
+              {label: 'Cybersecurity', to: '/docs/category/cybersecurity'},
+              {label: 'Sistem Operasi & Perakitan Komputer', to: '/docs/category/sistem-operasi-dan-perakitan-komputer'},
             ],
           },
           {
@@ -186,8 +207,8 @@ const config = {
         copyright: `Copyright © ${new Date().getFullYear()} Catatan Aulia. Built with Docusaurus.`,
       },
       prism: {
-        theme: prismThemes.github,
-        darkTheme: prismThemes.dracula,
+        theme: prismThemes.nightOwlLight,
+        darkTheme: prismThemes.vsDark,
       },
       tableOfContents: {
         minHeadingLevel: 2,

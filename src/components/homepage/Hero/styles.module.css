@@ -1,0 +1,215 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 4.5rem 0 3.5rem;
+  border-bottom: 1px solid var(--site-glass-border);
+}
+
+/* Aurora layer: oversized full-bleed gradients that fade to transparent
+   well before their box edges, so no hard crop line can appear.
+   Slow transform drift only; pauses on hover, off under reduced-motion. */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: -12%;
+  background: var(--site-hero-aurora);
+  pointer-events: none;
+  animation: ambientDrift 18s ease-in-out infinite alternate;
+}
+
+.hero:hover::after {
+  animation-play-state: paused;
+}
+
+@keyframes ambientDrift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(28px, 12px, 0);
+  }
+}
+
+/* Faint blueprint grid, masked to fade out — never reaches a hard edge. */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--ifm-font-color-base) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--ifm-font-color-base) 5%, transparent) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 35% 0%, black 25%, transparent 72%);
+  mask-image: radial-gradient(ellipse 75% 65% at 35% 0%, black 25%, transparent 72%);
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.content {
+  min-width: 0;
+}
+
+/* One-shot entrance, staggered. Content is visible without this animation
+   (the keyframes only run when CSS loads, and end fully visible). */
+.content > * {
+  animation: heroIn var(--motion-reveal) var(--motion-ease-out) both;
+}
+
+.content > *:nth-child(2) {
+  animation-delay: var(--reveal-step);
+}
+
+.content > *:nth-child(3) {
+  animation-delay: calc(var(--reveal-step) * 2);
+}
+
+.content > *:nth-child(4) {
+  animation-delay: calc(var(--reveal-step) * 3);
+}
+
+.content > *:nth-child(5) {
+  animation-delay: calc(var(--reveal-step) * 4);
+}
+
+.content > *:nth-child(6) {
+  animation-delay: calc(var(--reveal-step) * 5);
+}
+
+@keyframes heroIn {
+  from {
+    opacity: 0;
+    transform: translateY(var(--reveal-distance));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1.1rem;
+  border-radius: 9999px;
+  background: var(--site-keyword-bg);
+  color: var(--site-accent-keyword);
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 1px solid var(--site-card-hover-border);
+  border: 1px solid color-mix(in srgb, var(--site-accent-keyword) 45%, transparent);
+  margin-bottom: 1.5rem;
+}
+
+.pillDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--site-accent-number);
+  display: inline-block;
+  flex: none;
+}
+
+.title {
+  font-family: var(--ifm-font-family-headings);
+  font-size: clamp(2.5rem, 5vw, 4.25rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  text-wrap: balance;
+  margin-bottom: 0.85rem;
+  color: var(--ifm-heading-color);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .title {
+    background: linear-gradient(135deg, var(--ifm-heading-color) 35%, var(--ifm-color-primary) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+}
+
+.tagline {
+  font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--site-accent-link);
+  margin-bottom: 1.25rem;
+}
+
+.desc {
+  font-size: 1.1rem;
+  line-height: 1.75;
+  color: var(--ifm-color-content-secondary);
+  max-width: 60ch;
+  margin-bottom: 2rem;
+}
+
+.ctaGroup {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.btnPrimary {
+  padding: 0.8rem 1.85rem;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  transition:
+    background-color var(--motion-base) var(--motion-ease-out),
+    box-shadow var(--motion-base) var(--motion-ease-out),
+    transform var(--motion-fast) var(--motion-ease-out);
+}
+
+.btnText {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.btnArrow {
+  display: inline-block;
+  transition: transform var(--motion-base) var(--motion-ease-out);
+}
+
+@media (hover: hover) {
+  .btnPrimary:hover .btnArrow,
+  .btnText:hover .btnArrow {
+    transform: translateX(3px);
+  }
+
+}
+
+@media screen and (max-width: 996px) {
+  .hero {
+    padding: 3rem 0 2.5rem;
+  }
+
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::after {
+    animation: none;
+  }
+}

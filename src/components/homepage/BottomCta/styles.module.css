@@ -1,0 +1,89 @@
+.section {
+  padding: 2.5rem 0 4.5rem;
+}
+
+.strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+  background: var(--site-statusbar-bg);
+  border: 1px solid var(--site-glass-border);
+  border-radius: 16px;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.text {
+  max-width: 560px;
+}
+
+.kicker {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.72);
+  margin: 0 0 0.75rem;
+}
+
+.title {
+  font-family: var(--ifm-font-family-headings);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  margin-bottom: 0.5rem;
+  color: var(--site-on-primary);
+}
+
+.desc {
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.82);
+  margin: 0;
+}
+
+.btnSecondary {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  font-weight: 600;
+  transition:
+    background-color var(--motion-base) var(--motion-ease-out),
+    box-shadow var(--motion-base) var(--motion-ease-out),
+    color var(--motion-fast) var(--motion-ease-out),
+    transform var(--motion-fast) var(--motion-ease-out);
+}
+
+.btnArrow {
+  display: inline-block;
+  transition: transform var(--motion-base) var(--motion-ease-out);
+}
+
+@media (hover: hover) {
+  .btn:hover .btnArrow {
+    transform: translateX(3px);
+  }
+
+  .btnSecondary:global(.button--secondary):hover {
+    border-color: rgba(255, 255, 255, 0.75);
+  }
+}
+
+@media screen and (max-width: 996px) {
+  .strip {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

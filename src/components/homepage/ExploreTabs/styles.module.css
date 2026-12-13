@@ -1,0 +1,241 @@
+.section {
+  padding: 3rem 0 2rem;
+}
+
+.header {
+  max-width: 680px;
+  margin-bottom: 1.5rem;
+}
+
+.title {
+  font-family: var(--ifm-font-family-headings);
+  font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  margin: 0;
+  color: var(--ifm-heading-color);
+}
+
+/* Segmented tab track; the active pill transitions colour only. */
+.tabList {
+  display: inline-flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 9999px;
+  background: var(--ifm-color-primary-contrast-background);
+  border: 1px solid var(--site-glass-border);
+  margin-bottom: 1.5rem;
+  max-width: 100%;
+}
+
+.tab {
+  appearance: none;
+  touch-action: manipulation;
+  border: 0;
+  background: transparent;
+  color: var(--ifm-font-color-base);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  min-height: 44px;
+  padding: 0.5rem 1.25rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color var(--motion-tab) var(--motion-ease-in-out),
+    color var(--motion-fast) var(--motion-ease-out),
+    box-shadow var(--motion-tab) var(--motion-ease-in-out);
+}
+
+.tabActive {
+  background: var(--site-active-surface);
+  color: var(--site-accent-link);
+  box-shadow: var(--site-shadow-sm);
+}
+
+/* Before enhancement (SSR / no JS) panels simply stack. */
+.panels {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* After enhancement the panels occupy one grid cell, so the container
+   height is always that of the tallest panel: no layout shift on switch. */
+.panelsStacked {
+  display: grid;
+}
+
+.panelsStacked .panel {
+  grid-area: 1 / 1;
+}
+
+.panelInactive {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.panelActive {
+  animation: tabIn var(--motion-tab) var(--motion-ease-in-out);
+}
+
+@keyframes tabIn {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.panelIntro {
+  color: var(--ifm-color-content-secondary);
+  font-size: 1.02rem;
+  line-height: 1.65;
+  max-width: 65ch;
+  margin: 0 0 1.25rem;
+}
+
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 44px;
+  height: 100%;
+  padding: 0.9rem 0.75rem 0.9rem 1.1rem;
+  border-top: 1px solid var(--site-glass-border);
+  text-decoration: none !important;
+  transition:
+    background-color var(--motion-base) var(--motion-ease-out),
+    transform var(--motion-base) var(--motion-ease-out);
+}
+
+.row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--site-accent-link);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform var(--motion-base) var(--motion-ease-out);
+}
+
+.rowCount {
+  flex: none;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ifm-color-content-secondary);
+}
+
+.rowText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.rowTitle {
+  font-weight: 700;
+  color: var(--ifm-heading-color);
+}
+
+.rowDesc {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ifm-color-content-secondary);
+}
+
+.rowArrow {
+  flex: none;
+  color: var(--site-accent-link);
+  transition: transform var(--motion-base) var(--motion-ease-out);
+}
+
+.panelActive .rows li {
+  animation: rowIn 260ms var(--motion-ease-out) both;
+}
+
+.panelActive .rows li:nth-child(2) {
+  animation-delay: 45ms;
+}
+
+.panelActive .rows li:nth-child(3) {
+  animation-delay: 90ms;
+}
+
+.panelActive .rows li:nth-child(4) {
+  animation-delay: 135ms;
+}
+
+.panelActive .rows li:nth-child(5) {
+  animation-delay: 180ms;
+}
+
+@keyframes rowIn {
+  from {
+    opacity: 0;
+    transform: translateX(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (hover: hover) {
+  .row:hover {
+    background: var(--site-active-surface);
+    transform: translateX(4px);
+  }
+
+  .row:hover::before,
+  .row:focus-visible::before {
+    transform: scaleY(1);
+  }
+
+  .row:hover .rowArrow {
+    transform: translateX(3px);
+  }
+}
+
+@media screen and (max-width: 996px) {
+  .rows {
+    grid-template-columns: 1fr;
+  }
+
+  .tabList {
+    display: flex;
+    width: 100%;
+  }
+
+  .tab {
+    flex: 1;
+    padding: 0.5rem 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panelActive,
+  .panelActive .rows li {
+    animation: none;
+  }
+}
