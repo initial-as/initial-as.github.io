@@ -1,6 +1,6 @@
 .panel {
   border: 1px solid var(--site-glass-border);
-  border-radius: 16px;
+  border-radius: var(--ifm-card-border-radius);
   background: var(--site-code-bg);
   box-shadow: var(--site-shadow-lg);
   overflow: hidden;

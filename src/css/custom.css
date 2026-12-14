@@ -38,7 +38,7 @@
   --ifm-color-success-light: color-mix(in srgb, #4c7a3f 75%, white);
   --ifm-color-success-lighter: color-mix(in srgb, #4c7a3f 55%, white);
   --ifm-color-success-lightest: color-mix(in srgb, #4c7a3f 35%, white);
-  --ifm-color-success-contrast-background: color-mix(in srgb, #4c7a3f 10%, white);
+  --ifm-color-success-contrast-background: color-mix(in srgb, #4c7a3f 16%, white);
   --ifm-color-success-contrast-foreground: #16181d;
   --ifm-color-warning: #6d5f18;
   --ifm-color-warning-dark: color-mix(in srgb, #6d5f18 85%, black);
@@ -47,7 +47,7 @@
   --ifm-color-warning-light: color-mix(in srgb, #6d5f18 75%, white);
   --ifm-color-warning-lighter: color-mix(in srgb, #6d5f18 55%, white);
   --ifm-color-warning-lightest: color-mix(in srgb, #6d5f18 35%, white);
-  --ifm-color-warning-contrast-background: color-mix(in srgb, #6d5f18 10%, white);
+  --ifm-color-warning-contrast-background: color-mix(in srgb, #6d5f18 16%, white);
   --ifm-color-warning-contrast-foreground: #16181d;
   --ifm-color-danger: #b3261e;
   --ifm-color-danger-dark: color-mix(in srgb, #b3261e 85%, black);
@@ -56,7 +56,7 @@
   --ifm-color-danger-light: color-mix(in srgb, #b3261e 75%, white);
   --ifm-color-danger-lighter: color-mix(in srgb, #b3261e 55%, white);
   --ifm-color-danger-lightest: color-mix(in srgb, #b3261e 35%, white);
-  --ifm-color-danger-contrast-background: color-mix(in srgb, #b3261e 10%, white);
+  --ifm-color-danger-contrast-background: color-mix(in srgb, #b3261e 16%, white);
   --ifm-color-danger-contrast-foreground: #16181d;
   --ifm-color-info: #185abc;
   --ifm-color-info-dark: color-mix(in srgb, #185abc 85%, black);
@@ -65,7 +65,7 @@
   --ifm-color-info-light: color-mix(in srgb, #185abc 75%, white);
   --ifm-color-info-lighter: color-mix(in srgb, #185abc 55%, white);
   --ifm-color-info-lightest: color-mix(in srgb, #185abc 35%, white);
-  --ifm-color-info-contrast-background: color-mix(in srgb, #185abc 8%, white);
+  --ifm-color-info-contrast-background: color-mix(in srgb, #185abc 14%, white);
   --ifm-color-info-contrast-foreground: #16181d;
 
   /* Canvas & Surfaces */
@@ -92,6 +92,8 @@
   --ifm-alert-border-radius: 12px;
   --ifm-pagination-nav-border-radius: 14px;
   --site-hover-radius: 8px;
+  --site-chip-radius: 6px;
+  --site-badge-radius: 4px;
   /* ~74ch at 16px for this font stack ('0' glyph is wide, so ch overshoots) */
   --site-doc-measure: 44rem;
 
@@ -129,7 +131,7 @@
   --site-footer-title: #ffffff;
   --site-footer-hover: #9cdcfe;
   --site-inline-code-bg: rgba(24, 90, 188, 0.08);
-  --site-kbd-bg: linear-gradient(180deg, #ffffff 0%, #f1f1ee 100%);
+  --site-kbd-bg: #ffffff;
   --site-kbd-border: #d8d5cf;
   --site-kbd-border-bottom: #b9b5ac;
   --site-scrollbar-thumb: rgba(60, 64, 67, 0.35);
@@ -137,7 +139,7 @@
   --site-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   --site-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.07);
   --site-shadow-lg: 0 12px 30px -4px rgba(0, 0, 0, 0.08), 0 4px 8px -4px rgba(0, 0, 0, 0.04);
-  --site-shadow-glow: 0 0 25px rgba(99, 102, 241, 0.16);
+
   --site-hero-aurora:
     radial-gradient(ellipse 55% 65% at 10% -10%, rgba(138, 75, 158, 0.16), transparent 65%),
     radial-gradient(ellipse 50% 60% at 90% -5%, rgba(24, 90, 188, 0.12), transparent 65%),
@@ -180,7 +182,7 @@
   --ifm-color-success-light: color-mix(in srgb, #b5cea8 75%, white);
   --ifm-color-success-lighter: color-mix(in srgb, #b5cea8 55%, white);
   --ifm-color-success-lightest: color-mix(in srgb, #b5cea8 35%, white);
-  --ifm-color-success-contrast-background: color-mix(in srgb, #b5cea8 12%, #1e1e1e);
+  --ifm-color-success-contrast-background: color-mix(in srgb, #b5cea8 18%, #1e1e1e);
   --ifm-color-success-contrast-foreground: #f2f2f2;
   --ifm-color-warning: #dcdcaa;
   --ifm-color-warning-dark: color-mix(in srgb, #dcdcaa 85%, black);
@@ -189,7 +191,7 @@
   --ifm-color-warning-light: color-mix(in srgb, #dcdcaa 75%, white);
   --ifm-color-warning-lighter: color-mix(in srgb, #dcdcaa 55%, white);
   --ifm-color-warning-lightest: color-mix(in srgb, #dcdcaa 35%, white);
-  --ifm-color-warning-contrast-background: color-mix(in srgb, #dcdcaa 12%, #1e1e1e);
+  --ifm-color-warning-contrast-background: color-mix(in srgb, #dcdcaa 18%, #1e1e1e);
   --ifm-color-warning-contrast-foreground: #f2f2f2;
   --ifm-color-danger: #f48771;
   --ifm-color-danger-dark: color-mix(in srgb, #f48771 85%, black);
@@ -198,7 +200,7 @@
   --ifm-color-danger-light: color-mix(in srgb, #f48771 75%, white);
   --ifm-color-danger-lighter: color-mix(in srgb, #f48771 55%, white);
   --ifm-color-danger-lightest: color-mix(in srgb, #f48771 35%, white);
-  --ifm-color-danger-contrast-background: color-mix(in srgb, #f48771 12%, #1e1e1e);
+  --ifm-color-danger-contrast-background: color-mix(in srgb, #f48771 18%, #1e1e1e);
   --ifm-color-danger-contrast-foreground: #f2f2f2;
   --ifm-color-info: #9cdcfe;
   --ifm-color-info-dark: color-mix(in srgb, #9cdcfe 85%, black);
@@ -207,7 +209,7 @@
   --ifm-color-info-light: color-mix(in srgb, #9cdcfe 75%, white);
   --ifm-color-info-lighter: color-mix(in srgb, #9cdcfe 55%, white);
   --ifm-color-info-lightest: color-mix(in srgb, #9cdcfe 35%, white);
-  --ifm-color-info-contrast-background: color-mix(in srgb, #9cdcfe 10%, #1e1e1e);
+  --ifm-color-info-contrast-background: color-mix(in srgb, #9cdcfe 14%, #1e1e1e);
   --ifm-color-info-contrast-foreground: #f2f2f2;
 
   /* Charcoal editor surfaces (see COLOR_SYSTEM_PLAN.md) */
@@ -245,7 +247,7 @@
   --site-statusbar-bg: #181818;
   --site-sidebar-bg: #181818;
   --site-inline-code-bg: rgba(156, 220, 254, 0.1);
-  --site-kbd-bg: linear-gradient(180deg, #2d2d2d 0%, #252526 100%);
+  --site-kbd-bg: #2d2d2d;
   --site-kbd-border: rgba(255, 255, 255, 0.14);
   --site-kbd-border-bottom: rgba(0, 0, 0, 0.7);
   --site-scrollbar-thumb: rgba(255, 255, 255, 0.18);
@@ -253,7 +255,7 @@
   --site-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
   --site-shadow-md: 0 4px 12px 0 rgba(0, 0, 0, 0.4);
   --site-shadow-lg: 0 12px 30px 0 rgba(0, 0, 0, 0.55);
-  --site-shadow-glow: 0 0 35px rgba(129, 140, 248, 0.22);
+
   --site-hero-aurora:
     radial-gradient(ellipse 55% 65% at 10% -10%, rgba(197, 134, 192, 0.18), transparent 65%),
     radial-gradient(ellipse 50% 60% at 90% -5%, rgba(86, 156, 214, 0.14), transparent 65%),
@@ -274,7 +276,7 @@ html {
 }
 
 body {
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: background-color var(--motion-tab) ease, color var(--motion-tab) ease;
 }
 
 ::selection {
@@ -289,7 +291,7 @@ body {
   background-color: var(--ifm-navbar-background-color);
   border-bottom: 1px solid var(--site-glass-border);
   box-shadow: none;
-  transition: background-color 0.3s ease, border-color 0.3s ease;
+  transition: background-color var(--motion-tab) ease, border-color var(--motion-tab) ease;
   padding: 0.5rem max(1rem, env(safe-area-inset-right)) 0.5rem max(1rem, env(safe-area-inset-left));
   animation: navScrollShadow linear both;
   animation-timeline: scroll(root block);
@@ -336,7 +338,6 @@ body {
 }
 
 .navbar__item {
-  display: inline-flex;
   align-items: center;
   min-height: 40px;
   font-weight: 500;
@@ -344,8 +345,27 @@ body {
   border-radius: var(--site-hover-radius);
   padding: 0.55rem 0.8rem;
   transition:
-    background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-    color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    background-color var(--motion-base) var(--motion-ease-out),
+    color var(--motion-base) var(--motion-ease-out);
+}
+
+/* Inline-flex applies on desktop only. Below 997px Infima hides navbar
+   items (hamburger drawer instead); the unconditional rule above used to
+   override that, leaving the GitHub/link items exposed under the search. */
+@media (min-width: 997px) {
+  .navbar__item {
+    display: inline-flex;
+  }
+}
+
+/* Upstream positions the search absolutely at the right edge <=996px,
+   assuming navbar items and the color-mode toggle are hidden there. This
+   site keeps the toggle visible on those widths, so the search must stay
+   in flow after it instead of overlapping both. */
+@media (max-width: 996px) {
+  .navbar [class*='navbarSearchContainer_'] {
+    position: static;
+  }
 }
 
 .navbar__link:hover {
@@ -368,7 +388,7 @@ body {
   color: var(--ifm-heading-color);
   border-radius: var(--site-hover-radius);
   padding: 0.25rem;
-  transition: color 0.2s ease, background-color 0.2s ease;
+  transition: color var(--motion-base) ease, background-color var(--motion-base) ease;
 }
 
 /* Display is gated by Infima to mobile; only opt in there so the toggle
@@ -433,11 +453,11 @@ body {
   padding: 0.65rem 1.4rem;
   letter-spacing: -0.01em;
   transition:
-    background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-    color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    background-color var(--motion-base) var(--motion-ease-out),
+    color var(--motion-base) var(--motion-ease-out),
+    border-color var(--motion-base) var(--motion-ease-out),
+    box-shadow var(--motion-base) var(--motion-ease-out),
+    transform var(--motion-base) var(--motion-ease-out);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -521,8 +541,8 @@ body {
   font-weight: 600;
   color: var(--ifm-font-color-base);
   transition:
-    background-color 0.15s ease,
-    color 0.15s ease;
+    background-color var(--motion-fast) ease,
+    color var(--motion-fast) ease;
   padding: 0.6rem 0.75rem;
   margin: 2px 0;
 }
@@ -552,7 +572,7 @@ body {
 }
 
 .menu__caret::before {
-  transition: transform 0.2s ease;
+  transition: transform var(--motion-base) ease;
 }
 
 /* The collapsible row paints its own hover background; the caret must not
@@ -636,7 +656,7 @@ body {
 .table-of-contents__link {
   border-radius: var(--site-hover-radius);
   color: var(--ifm-color-content-secondary);
-  transition: color 0.15s ease;
+  transition: color var(--motion-fast) ease;
 }
 
 .table-of-contents__link--active {
@@ -683,6 +703,11 @@ body {
   text-wrap: balance;
 }
 
+.theme-layout-main article :is(h1, h2, h3) {
+  font-family: var(--ifm-font-family-headings);
+  text-wrap: balance;
+}
+
 .theme-doc-markdown h2 {
   margin-top: 2rem;
 }
@@ -716,7 +741,7 @@ body {
 div[class*='codeBlockContainer_'] {
   border-radius: var(--ifm-code-border-radius);
   border: 1px solid var(--site-glass-border);
-  box-shadow: var(--site-shadow-md);
+  box-shadow: var(--site-shadow-sm);
   overflow: hidden;
   margin-bottom: 1.5rem;
 }
@@ -756,9 +781,24 @@ div[class*='codeBlockTitle_'] {
   }
 }
 
+/* Search dropdown aligns with the flat token system.
+   Duplicated class/attribute selectors outrank the plugin's module rules
+   (its dropdown/suggestion elements are span/a, not div). */
+.navbar__search.navbar__search [class*='dropdownMenu_'] {
+  border-radius: var(--site-hover-radius);
+}
+
+.navbar__search.navbar__search [class*='suggestion_'][class*='suggestion_'] {
+  border-radius: var(--site-hover-radius);
+}
+
+.navbar__search.navbar__search [class*='suggestion_'][class*='cursor'] {
+  background-color: var(--ifm-color-primary-darker);
+}
+
 code {
   font-family: var(--ifm-font-family-monospace);
-  border-radius: 6px;
+  border-radius: var(--site-chip-radius);
   background: var(--site-inline-code-bg);
   border: 1px solid var(--site-glass-border);
   color: var(--site-accent-link);
@@ -786,14 +826,14 @@ kbd {
   background: var(--site-kbd-bg);
   border: 1px solid var(--site-kbd-border);
   border-bottom: 2px solid var(--site-kbd-border-bottom);
-  border-radius: 6px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  border-radius: var(--site-chip-radius);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
   vertical-align: middle;
   position: relative;
   top: -1px;
   margin: 0 0.15em;
   user-select: none;
-  transition: border-color 0.1s ease;
+  transition: border-color var(--motion-fast) ease;
 }
 
 kbd:hover {
@@ -810,7 +850,7 @@ kbd:active {
   background: var(--site-kbd-bg);
   border: 1px solid var(--site-kbd-border);
   border-bottom: 2px solid var(--site-kbd-border-bottom);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
 }
 
 [data-theme='dark'] kbd:hover {
@@ -834,15 +874,95 @@ kbd kbd {
 /* 11. Callouts & Admonitions                                                 */
 /* -------------------------------------------------------------------------- */
 .alert {
+  --ifm-alert-background-color-highlight: color-mix(
+    in srgb,
+    var(--ifm-alert-border-color) 14%,
+    transparent
+  );
+  /* Infima forces link colors inside alerts to the alert foreground. */
+  --ifm-link-color: var(--site-accent-link);
+  --ifm-link-hover-color: var(--site-accent-link);
+  background-color: var(--ifm-card-background-color);
+  color: var(--ifm-color-content);
+  border: 1px solid var(--site-glass-border);
+  border-left: 3px solid var(--ifm-alert-border-color);
   border-radius: var(--ifm-alert-border-radius);
-  border-width: 1px;
-  border-style: solid;
-  box-shadow: var(--site-shadow-sm);
+  box-shadow: none;
+  padding: 1rem 1.25rem;
   margin-bottom: 1.5rem;
 }
 
+.alert--success,
+.alert--tip {
+  --ifm-alert-border-color: var(--ifm-color-success);
+}
+
+.alert--warning,
+.alert--caution {
+  --ifm-alert-border-color: var(--ifm-color-warning);
+}
+
+.alert--danger {
+  --ifm-alert-border-color: var(--ifm-color-danger);
+}
+
+.alert--info,
+.alert--important {
+  --ifm-alert-border-color: var(--ifm-color-info);
+}
+
+.alert--note {
+  --ifm-alert-border-color: var(--ifm-color-primary-darker);
+}
+
+.alert--secondary {
+  --ifm-alert-border-color: var(--ifm-color-content-secondary);
+}
+
+/* Docusaurus renders :::note with the Infima "secondary" class, so the
+   type class is what actually selects the note accent. */
+.theme-admonition-note {
+  --ifm-alert-border-color: var(--ifm-color-primary-darker);
+}
+
+/* Dark theme: primary-darker is too dim for text on the card surface. */
+[data-theme='dark'] .alert--note,
+[data-theme='dark'] .theme-admonition-note {
+  --ifm-alert-border-color: var(--ifm-color-primary);
+}
+
+.alert [class*='admonitionIcon_'] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--site-chip-radius);
+  background: color-mix(in srgb, var(--ifm-alert-border-color) 15%, transparent);
+  color: var(--ifm-alert-border-color);
+}
+
+/* Theme Layout sets fill on the svg; keep outlines stroke-only so the
+   duotone (fill + stroke) shapes inside the icons read correctly. */
+.alert [class*='admonitionIcon_'] svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+}
+
 .alert [class*='admonitionHeading_'] {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--ifm-font-family-headings);
+  font-size: 0.9rem;
   font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ifm-alert-border-color);
+  margin-bottom: 0.5rem;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -854,14 +974,14 @@ article.margin-bottom--xl {
   border-radius: var(--ifm-card-border-radius);
   border: 1px solid var(--site-glass-border);
   box-shadow: var(--site-shadow-sm);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  transition: border-color var(--motion-tab) ease, box-shadow var(--motion-tab) ease, transform var(--motion-tab) ease;
   margin-bottom: 2rem !important;
 }
 
 article.margin-bottom--xl:hover {
   border-color: var(--site-card-hover-border);
   box-shadow: var(--site-shadow-md);
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 
 .pagination-nav__link {
@@ -870,15 +990,15 @@ article.margin-bottom--xl:hover {
   background: var(--ifm-card-background-color);
   box-shadow: var(--site-shadow-sm);
   transition:
-    border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    border-color var(--motion-base) var(--motion-ease-out),
+    box-shadow var(--motion-base) var(--motion-ease-out),
+    transform var(--motion-base) var(--motion-ease-out);
 }
 
 .pagination-nav__link:hover {
   border-color: var(--site-card-hover-border);
   box-shadow: var(--site-shadow-md);
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 
 .footer--dark {
@@ -927,7 +1047,7 @@ article.margin-bottom--xl:hover {
 
 .footer__link-item {
   color: var(--site-footer-text);
-  transition: color 0.15s ease;
+  transition: color var(--motion-fast) ease;
 }
 
 .footer__link-item:hover {
@@ -1008,8 +1128,8 @@ article.margin-bottom--xl:hover {
   height: 120px;
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid var(--ifm-color-primary);
-  box-shadow: var(--site-shadow-glow);
+  border: 3px solid var(--site-glass-border);
+  box-shadow: var(--site-shadow-sm);
 }
 
 .cv-hero-content {
@@ -1063,9 +1183,9 @@ article.margin-bottom--xl:hover {
   text-decoration: none !important;
   border: 1px solid var(--site-glass-border);
   transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease,
-    transform 0.2s ease;
+    border-color var(--motion-base) ease,
+    box-shadow var(--motion-base) ease,
+    transform var(--motion-base) ease;
 }
 
 .cv-contact-item:hover {
@@ -1098,11 +1218,11 @@ article.margin-bottom--xl:hover {
   color: var(--ifm-heading-color);
   box-shadow: var(--site-shadow-sm);
   transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    box-shadow 0.2s ease,
-    color 0.2s ease,
-    transform 0.2s ease;
+    background-color var(--motion-base) ease,
+    border-color var(--motion-base) ease,
+    box-shadow var(--motion-base) ease,
+    color var(--motion-base) ease,
+    transform var(--motion-base) ease;
   line-height: 1.5;
 }
 
@@ -1247,15 +1367,15 @@ article.margin-bottom--xl:hover {
   padding: 1.4rem 1.3rem;
   box-shadow: var(--site-shadow-sm);
   transition:
-    border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    border-color var(--motion-tab) var(--motion-ease-out),
+    box-shadow var(--motion-tab) var(--motion-ease-out),
+    transform var(--motion-tab) var(--motion-ease-out);
 }
 
 .cv-card:hover {
   border-color: var(--site-card-hover-border);
   box-shadow: var(--site-shadow-md);
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 
 .cv-card-title {
@@ -1279,7 +1399,7 @@ article.margin-bottom--xl:hover {
   font-size: 0.8rem;
   font-weight: 500;
   padding: 0.2rem 0.6rem;
-  border-radius: 6px;
+  border-radius: var(--site-chip-radius);
   background: var(--ifm-color-primary-contrast-background);
   color: var(--site-accent-link);
   border: 1px solid var(--site-glass-border);
@@ -1289,19 +1409,19 @@ article.margin-bottom--xl:hover {
 .cv-pub-card {
   background: var(--ifm-card-background-color);
   border: 1px solid var(--site-glass-border);
-  border-radius: 12px;
+  border-radius: var(--ifm-alert-border-radius);
   padding: 1.2rem 1.35rem;
   margin-bottom: 1rem;
   box-shadow: var(--site-shadow-sm);
   transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease,
-    transform 0.2s ease;
+    border-color var(--motion-base) ease,
+    box-shadow var(--motion-base) ease,
+    transform var(--motion-base) ease;
 }
 
 .cv-pub-card:hover {
   border-color: var(--site-card-hover-border);
-  transform: translateY(-2px);
+  transform: translateY(-1px);
   box-shadow: var(--site-shadow-md);
 }
 
@@ -1326,7 +1446,7 @@ article.margin-bottom--xl:hover {
   color: var(--site-accent-link);
   background: var(--ifm-color-primary-contrast-background);
   padding: 0.15rem 0.5rem;
-  border-radius: 4px;
+  border-radius: var(--site-badge-radius);
   margin-right: 0.5rem;
 }
 
