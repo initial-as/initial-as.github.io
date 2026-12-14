@@ -42,6 +42,22 @@ const config = {
     locales: ['id'],
   },
 
+  themes: [
+    [
+      require.resolve('@easyops-cn/docusaurus-search-local'),
+      /** @type {import('@easyops-cn/docusaurus-search-local').PluginOptions} */
+      ({
+        hashed: true,
+        language: 'en',
+        indexDocs: true,
+        indexBlog: true,
+        indexPages: false,
+        // CV page is not ready for display yet; keep it out of search results.
+        ignoreFiles: [/^docs\/cv(\/|$)/],
+      }),
+    ],
+  ],
+
   headTags: [
     {
       tagName: 'link',
