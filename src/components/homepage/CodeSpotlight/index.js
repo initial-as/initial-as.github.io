@@ -1,71 +1,87 @@
 import styles from './styles.module.css';
 
 /**
- * Static excerpt from docs/bahan-ajar/pbo/6-polimorfisme.mdx (lines 50-57).
- * Chrome (dots, filename) is decorative and non-interactive.
+ * Decorative terminal session mirroring this site's own pipeline
+ * (Docusaurus build, then push for GitHub Pages). Chrome (dots, title,
+ * status bar) is decorative and non-interactive.
  */
 export default function CodeSpotlight() {
   return (
-    <section className={styles.panel} aria-label="Cuplikan kode Python dari modul Polimorfisme">
+    <section className={styles.panel} aria-label="Sesi terminal: build dan rilis situs">
       <div className={styles.titlebar} aria-hidden="true">
         <span className={styles.dots}>
           <span className={styles.dot} />
           <span className={styles.dot} />
           <span className={styles.dot} />
         </span>
-        <span className={styles.filename}>polimorfisme.py</span>
+        <span className={styles.filename}>bash — aulia@kali</span>
       </div>
 
       <pre
         className={styles.code}
         tabIndex={0}
-        aria-label="Kode Python: kelas Hewan dengan metode bersuara, contoh polimorfisme. Dapat digulir secara horizontal.">
+        aria-label="Transkrip terminal: masuk ke folder catatan-aulia, menjalankan npm run build lalu git push, build selesai tanpa error, dan GitHub Pages merilis otomatis. Dapat digulir secara horizontal.">
         <code>
           <span className={styles.line}>
-            <span className={styles.lineNo} aria-hidden="true">1</span>
             <span>
-              <span className={styles.kw}>class</span> <span className={styles.type}>Hewan</span>:
+              <span className={styles.prompt}>aulia@kali</span>:
+              <span className={styles.path}>~</span>{' '}
+              <span className={styles.sym}>$</span>{' '}
+              <span className={styles.cmd}>cd</span> catatan-aulia
             </span>
           </span>
           <span className={styles.line}>
-            <span className={styles.lineNo} aria-hidden="true">2</span>
             <span>
-              {'    '}
-              <span className={styles.kw}>def</span> <span className={styles.fn}>__init__</span>(
-              <span className={styles.prop}>self</span>, nama):
+              <span className={styles.prompt}>aulia@kali</span>:
+              <span className={styles.path}>~/catatan-aulia</span>{' '}
+              <span className={styles.sym}>$</span>{' '}
+              <span className={styles.cmd}>npm</span> run build{' '}
+              <span className={styles.op}>{'&&'}</span>{' '}
+              <span className={styles.cmd}>git</span> push
             </span>
           </span>
           <span className={styles.line}>
-            <span className={styles.lineNo} aria-hidden="true">3</span>
             <span>
-              {'        '}
-              <span className={styles.prop}>self</span>.nama = nama
+              <span className={styles.ok}>✔</span> Client{'              '}
+              <span className={styles.num}>1.82</span>
+              <span className={styles.dim}> s</span>
             </span>
           </span>
           <span className={styles.line}>
-            <span className={styles.lineNo} aria-hidden="true">4</span>
-            <span>{'    '}</span>
-          </span>
-          <span className={styles.line}>
-            <span className={styles.lineNo} aria-hidden="true">5</span>
             <span>
-              {'    '}
-              <span className={styles.kw}>def</span> <span className={styles.fn}>bersuara</span>(
-              <span className={styles.prop}>self</span>{'): '}
-              <span className={styles.comment}># Metode umum</span>
+              <span className={styles.ok}>✔</span> SSG{'                 '}
+              <span className={styles.num}>0.61</span>
+              <span className={styles.dim}> s  (18 halaman)</span>
             </span>
           </span>
           <span className={styles.line}>
-            <span className={styles.lineNo} aria-hidden="true">6</span>
             <span>
-              {'        '}
-              <span className={styles.fn}>print</span>(
-              <span className={styles.str}>f"</span>
-              {'{'}
-              <span className={styles.prop}>self</span>.nama
-              {'}'}
-              <span className={styles.str}>{' mengeluarkan suara yang umum."'}</span>
-              )
+              <span className={styles.ok}>✔</span> search-index.json{'   '}
+              <span className={styles.num}>124</span>
+              <span className={styles.dim}> KB</span>
+            </span>
+          </span>
+          <span className={styles.line}>
+            <span>
+              <span className={styles.ok}>✔</span> build selesai —{' '}
+              <span className={styles.num}>0</span> error,{' '}
+              <span className={styles.num}>0</span> peringatan
+            </span>
+          </span>
+          <span className={styles.line}>
+            <span>
+              <span className={styles.arrow}>→</span>{' '}
+              <span className={styles.url}>
+                github.com/initial-as/initial-as.github.io
+              </span>
+            </span>
+          </span>
+          <span className={styles.line}>
+            <span>
+              <span className={styles.prompt}>aulia@kali</span>:
+              <span className={styles.path}>~/catatan-aulia</span>{' '}
+              <span className={styles.sym}>$</span>{' '}
+              <span className={styles.cursor}>█</span>
             </span>
           </span>
         </code>
@@ -73,8 +89,8 @@ export default function CodeSpotlight() {
 
       <div className={styles.statusbar} aria-hidden="true">
         <span>main</span>
-        <span>Python</span>
-        <span>Ln 6, Col 9</span>
+        <span>bash</span>
+        <span className={styles.exit}>exit 0</span>
       </div>
     </section>
   );

@@ -30,7 +30,7 @@ export default function BottomCta() {
                 </span>
               </Link>
               <Link
-                className={clsx('button button--secondary', styles.btn, styles.btnSecondary)}
+                className={clsx('button button--secondary', styles.btn)}
                 to="/blog">
                 Kunjungi Blog
               </Link>

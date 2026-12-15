@@ -39,6 +39,8 @@
 }
 
 .stats {
+  /* Counts are real data: Fira Mono, like .rowCount in ExploreTabs. */
+  font-family: var(--ifm-font-family-monospace);
   font-variant-numeric: tabular-nums;
   color: var(--ifm-color-content-secondary);
 }

@@ -1,5 +1,12 @@
 .section {
-  padding: 3.5rem 0 1rem;
+  /* Alternating surface band: full-width hairlines top/bottom plus the raised
+     surface separate this section from the canvas sections around it
+     (ExploreTabs above, BottomCta below). Padding is balanced so the band
+     frames its content evenly. */
+  padding: 3rem 0;
+  background: var(--ifm-background-surface-color);
+  border-top: 1px solid var(--site-glass-border);
+  border-bottom: 1px solid var(--site-glass-border);
 }
 
 .layout {

@@ -104,7 +104,6 @@
   color: var(--site-accent-keyword);
   font-size: 0.875rem;
   font-weight: 600;
-  border: 1px solid var(--site-card-hover-border);
   border: 1px solid color-mix(in srgb, var(--site-accent-keyword) 45%, transparent);
   margin-bottom: 1.5rem;
 }

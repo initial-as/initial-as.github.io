@@ -178,6 +178,14 @@ const config = {
       },
       footer: {
         style: 'dark',
+        // Brand mark in the status strip (see §14 Modern Footer in custom.css)
+        logo: {
+          alt: 'Logo Catatan Aulia',
+          src: 'img/as-logo.png',
+          width: 28,
+          height: 28,
+          href: '/',
+        },
         links: [
           {
             title: 'Tulisan',
@@ -220,7 +228,7 @@ const config = {
             ],
           },
         ],
-        copyright: `Copyright © ${new Date().getFullYear()} Catatan Aulia. Built with Docusaurus.`,
+        copyright: `Copyright © ${new Date().getFullYear()} Catatan Aulia. Dibangun dengan Docusaurus.`,
       },
       prism: {
         theme: prismThemes.nightOwlLight,

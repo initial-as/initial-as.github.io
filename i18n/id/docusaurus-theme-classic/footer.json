@@ -52,7 +52,7 @@
     "description": "The label of footer link with label=GitHub linking to https://github.com/initial-as"
   },
   "copyright": {
-    "message": "Copyright © 2026 Catatan Aulia. Built with Docusaurus.",
+    "message": "Copyright © 2026 Catatan Aulia. Dibangun dengan Docusaurus.",
     "description": "The footer copyright"
   }
 }
