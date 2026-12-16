@@ -1,0 +1,24 @@
+.childrenWrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.25s ease,
+    visibility 0.25s ease;
+}
+
+.childrenOpen {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.childrenInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .childrenWrap {
+    transition: none;
+  }
+}
