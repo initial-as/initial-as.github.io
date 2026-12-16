@@ -807,6 +807,31 @@ div[class*='codeBlockTitle_'] {
   }
 }
 
+/* Token gaps in the stock prism themes, only for the grammars loaded via
+   prism.additionalLanguages in docusaurus.config.js:
+   - nightOwlLight colours bash `builtin` (echo/cd/export, alias class-name)
+     and toml `table` headers near-black rgb(17,17,17) — barely apart from
+     plain text (#403f53) on the code surface, so pin them to editor accents.
+   - vsDark has no `property`/`boolean` styles, so toml keys and booleans fell
+     back to the plain colour and were indistinguishable from plain text.
+   !important is required to beat the inline styles prism-react-renderer
+   emits per token; colours come from the site accent tokens above. */
+[data-theme='light'] .language-bash .token.builtin {
+  color: var(--site-accent-link) !important;
+}
+
+[data-theme='light'] .language-toml .token.table {
+  color: var(--site-accent-type) !important;
+}
+
+[data-theme='dark'] .language-toml .token.key {
+  color: var(--site-accent-link) !important;
+}
+
+[data-theme='dark'] .language-toml .token.boolean {
+  color: var(--site-accent-keyword) !important;
+}
+
 /* Search dropdown aligns with the flat token system.
    Duplicated class/attribute selectors outrank the plugin's module rules
    (its dropdown/suggestion elements are span/a, not div). */

@@ -45,7 +45,7 @@ const config = {
   themes: [
     [
       require.resolve('@easyops-cn/docusaurus-search-local'),
-      /** @type {import('@easyops-cn/docusaurus-search-local').PluginOptions} */
+      /** @type {import('@easyops-cn/docusaurus-search-local').PluginOptions & Record<string, unknown>} */
       ({
         hashed: true,
         language: 'en',
@@ -61,11 +61,11 @@ const config = {
   headTags: [
     {
       tagName: 'link',
-      attributes: {rel: 'preconnect', href: 'https://fonts.googleapis.com'},
+      attributes: { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
     },
     {
       tagName: 'link',
-      attributes: {rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: 'anonymous'},
+      attributes: { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: 'anonymous' },
     },
     {
       tagName: 'link',
@@ -76,11 +76,11 @@ const config = {
     },
     {
       tagName: 'meta',
-      attributes: {name: 'theme-color', media: '(prefers-color-scheme: light)', content: '#f7f6f3'},
+      attributes: { name: 'theme-color', media: '(prefers-color-scheme: light)', content: '#f7f6f3' },
     },
     {
       tagName: 'meta',
-      attributes: {name: 'theme-color', media: '(prefers-color-scheme: dark)', content: '#1e1e1e'},
+      attributes: { name: 'theme-color', media: '(prefers-color-scheme: dark)', content: '#1e1e1e' },
     },
   ],
 
@@ -207,11 +207,11 @@ const config = {
           {
             title: 'Mata Kuliah',
             items: [
-              {label: 'Pemrograman Berorientasi Objek', to: '/docs/category/pemrograman-berorientasi-objek'},
-              {label: 'Pemrograman Web Dasar', to: '/docs/category/pemrograman-web-dasar'},
-              {label: 'Administrasi Sistem', to: '/docs/category/administrasi-dan-pemeliharaan-sistem'},
-              {label: 'Cybersecurity', to: '/docs/category/cybersecurity'},
-              {label: 'Sistem Operasi & Perakitan Komputer', to: '/docs/category/sistem-operasi-dan-perakitan-komputer'},
+              { label: 'Pemrograman Berorientasi Objek', to: '/docs/category/pemrograman-berorientasi-objek' },
+              { label: 'Pemrograman Web Dasar', to: '/docs/category/pemrograman-web-dasar' },
+              { label: 'Administrasi Sistem', to: '/docs/category/administrasi-dan-pemeliharaan-sistem' },
+              { label: 'Cybersecurity', to: '/docs/category/cybersecurity' },
+              { label: 'Sistem Operasi & Perakitan Komputer', to: '/docs/category/sistem-operasi-dan-perakitan-komputer' },
             ],
           },
           {
@@ -233,6 +233,7 @@ const config = {
       prism: {
         theme: prismThemes.nightOwlLight,
         darkTheme: prismThemes.vsDark,
+        additionalLanguages: ['bash', 'toml', 'php'],
       },
       tableOfContents: {
         minHeadingLevel: 2,

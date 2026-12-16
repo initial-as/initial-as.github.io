@@ -112,8 +112,14 @@
 .row {
   position: relative;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  /* Top-aligned, not centered: the count must sit on the title's first line
+     in every row, including short-text rows stretched to a taller grid
+     neighbour (centering made it float at description height there).
+     Horizontal placement is handled by .rowText flexing to fill the row,
+     so .rowCount/.rowArrow always hug the right edge at a constant gap —
+     space-between instead split the free space into two equal gaps, which
+     shifted the count left whenever the text was short. */
+  align-items: flex-start;
   gap: 1rem;
   min-height: 44px;
   height: 100%;
@@ -141,15 +147,20 @@
 
 .rowCount {
   flex: none;
+  /* Nudge down half the line-height difference vs .rowTitle (20.4px vs
+     27.2px) so the count's baseline tracks the title's first line. */
+  margin-top: 0.2rem;
   font-family: var(--ifm-font-family-monospace);
   font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
   color: var(--ifm-color-content-secondary);
 }
 
 .rowText {
   display: flex;
   flex-direction: column;
+  flex: 1 1 auto;
   gap: 0.25rem;
   min-width: 0;
 }
