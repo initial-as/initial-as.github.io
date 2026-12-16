@@ -99,9 +99,14 @@
   --ifm-link-hover-color: #12408a;
   --ifm-breadcrumb-color-active: var(--site-accent-link);
 
-  /* Dividers & Borders */
-  --ifm-hr-border-color: #e3e1db;
-  --ifm-toc-border-color: #e3e1db;
+  /* Dividers & Borders — every hairline on the site shares one token.
+     Infima paints <hr> with --ifm-hr-background-color (background-color, not
+     a border), so a --ifm-hr-border-color override is dead CSS; that's why
+     hr used to stay at the gray-500 default (#bec3c9) in both themes —
+     6x too light against the dark sidebar edge and cold blue-hued (245deg)
+     against the warm hairlines in light mode. */
+  --ifm-hr-background-color: var(--site-glass-border);
+  --ifm-toc-border-color: var(--site-glass-border);
 
   /* Radii */
   --ifm-global-radius: 12px;
@@ -249,9 +254,12 @@
   --ifm-link-color: #9cdcfe;
   --ifm-link-hover-color: #9cdcf2;
 
-  /* Dividers & Borders */
-  --ifm-hr-border-color: #2d2d30;
-  --ifm-toc-border-color: #2d2d30;
+  /* Dividers & Borders — shared token (see :root). Infima repaints the dark
+     theme's hr/toc defaults with the gray emphasis ramp (#bec3c9 hr, gray-800
+     toc), so both are pinned here or the hairlines drift apart from
+     --site-glass-border in dark mode. */
+  --ifm-hr-background-color: var(--site-glass-border);
+  --ifm-toc-border-color: var(--site-glass-border);
   --ifm-footer-background-color: #181818;
 
   /* Custom Design Tokens (Dark) */
