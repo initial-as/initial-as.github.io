@@ -1,0 +1,174 @@
+.panel {
+  border: 1px solid var(--site-glass-border);
+  border-radius: var(--ifm-card-border-radius);
+  background: var(--ifm-background-surface-color);
+  box-shadow: var(--site-shadow-lg);
+  overflow: hidden;
+  transform-origin: center;
+  animation: panelIn 700ms var(--motion-ease-out) both;
+}
+
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.titlebar {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid var(--site-glass-border);
+}
+
+.dots {
+  display: inline-flex;
+  gap: 0.45rem;
+}
+
+.dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--site-glass-border);
+}
+
+.filename {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.8rem;
+  color: var(--ifm-color-content-secondary);
+}
+
+.code {
+  margin: 0;
+  padding: 1.1rem 1.1rem 1.25rem;
+  overflow-x: auto;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: clamp(0.68rem, 1.15vw, 0.8rem);
+  line-height: 1.75;
+  color: var(--ifm-font-color-base);
+  background: transparent;
+}
+
+.code code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+}
+
+.line {
+  display: flex;
+  white-space: pre;
+  animation: lineIn 400ms var(--motion-ease-out) both;
+}
+
+.line:nth-child(2) {
+  animation-delay: 70ms;
+}
+
+.line:nth-child(3) {
+  animation-delay: 140ms;
+}
+
+.line:nth-child(4) {
+  animation-delay: 210ms;
+}
+
+.line:nth-child(5) {
+  animation-delay: 280ms;
+}
+
+.line:nth-child(6) {
+  animation-delay: 350ms;
+}
+
+.line:nth-child(7) {
+  animation-delay: 420ms;
+}
+
+.line:nth-child(8) {
+  animation-delay: 490ms;
+}
+
+@keyframes lineIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Terminal token roles: green = user/status/numbers, blue = path/pointer,
+   yellow = command word, purple = shell operator, orange = URL/string,
+   gray = prompt symbol, units, and dimmed output. */
+.prompt,
+.ok,
+.num,
+.exit {
+  color: var(--site-accent-number);
+}
+
+.path,
+.arrow {
+  color: var(--site-accent-link);
+}
+
+.cmd {
+  color: var(--site-accent-type);
+}
+
+.op {
+  color: var(--site-accent-keyword);
+}
+
+.url {
+  color: var(--site-accent-string);
+}
+
+.sym,
+.dim {
+  color: var(--ifm-color-content-secondary);
+}
+
+.cursor {
+  color: var(--site-accent-number);
+  animation: cursorBlink 1.1s steps(1, end) infinite;
+}
+
+@keyframes cursorBlink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.statusbar {
+  display: flex;
+  gap: 1.25rem;
+  padding: 0.45rem 1rem;
+  border-top: 1px solid var(--site-glass-border);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.72rem;
+  color: var(--ifm-color-content-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .panel,
+  .line,
+  .cursor {
+    animation: none;
+  }
+}

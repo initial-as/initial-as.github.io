@@ -1,0 +1,58 @@
+{
+  "link.title.Tulisan": {
+    "message": "Tulisan",
+    "description": "The title of the footer links column with title=Tulisan in the footer"
+  },
+  "link.title.Mata Kuliah": {
+    "message": "Mata Kuliah",
+    "description": "The title of the footer links column with title=Mata Kuliah in the footer"
+  },
+  "link.title.Sosial": {
+    "message": "Sosial",
+    "description": "The title of the footer links column with title=Sosial in the footer"
+  },
+  "link.item.label.Bahan Ajar": {
+    "message": "Bahan Ajar",
+    "description": "The label of footer link with label=Bahan Ajar linking to docs/bahan-ajar/intro"
+  },
+  "link.item.label.Tutorial": {
+    "message": "Tutorial",
+    "description": "The label of footer link with label=Tutorial linking to /docs/tutorial/intro"
+  },
+  "link.item.label.Blog": {
+    "message": "Blog",
+    "description": "The label of footer link with label=Blog linking to /blog"
+  },
+  "link.item.label.Pemrograman Berorientasi Objek": {
+    "message": "Pemrograman Berorientasi Objek",
+    "description": "The label of footer link with label=Pemrograman Berorientasi Objek linking to /docs/category/pemrograman-berorientasi-objek"
+  },
+  "link.item.label.Pemrograman Web Dasar": {
+    "message": "Pemrograman Web Dasar",
+    "description": "The label of footer link with label=Pemrograman Web Dasar linking to /docs/category/pemrograman-web-dasar"
+  },
+  "link.item.label.Administrasi Sistem": {
+    "message": "Administrasi Sistem",
+    "description": "The label of footer link with label=Administrasi Sistem linking to /docs/category/administrasi-dan-pemeliharaan-sistem"
+  },
+  "link.item.label.Cybersecurity": {
+    "message": "Cybersecurity",
+    "description": "The label of footer link with label=Cybersecurity linking to /docs/category/cybersecurity"
+  },
+  "link.item.label.Sistem Operasi & Perakitan Komputer": {
+    "message": "Sistem Operasi & Perakitan Komputer",
+    "description": "The label of footer link with label=Sistem Operasi & Perakitan Komputer linking to /docs/category/sistem-operasi-dan-perakitan-komputer"
+  },
+  "link.item.label.LinkedIn": {
+    "message": "LinkedIn",
+    "description": "The label of footer link with label=LinkedIn linking to https://www.linkedin.com/in/aulia-syarif/"
+  },
+  "link.item.label.GitHub": {
+    "message": "GitHub",
+    "description": "The label of footer link with label=GitHub linking to https://github.com/initial-as"
+  },
+  "copyright": {
+    "message": "Copyright © 2026 Catatan Aulia. Dibangun dengan Docusaurus.",
+    "description": "The footer copyright"
+  }
+}

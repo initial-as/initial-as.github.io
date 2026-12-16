@@ -1,0 +1,86 @@
+.section {
+  padding: 2.5rem 0 4.5rem;
+}
+
+.strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+  /* Flat card per the Editor Workspace canon: card surface + 8% indigo wash,
+     hairline border and the sm shadow — the same language as admonitions.
+     (Replaces the old solid statusbar-blue fill.) */
+  background: color-mix(in srgb, var(--ifm-color-primary) 8%, var(--ifm-card-background-color));
+  border: 1px solid var(--site-glass-border);
+  border-radius: var(--ifm-card-border-radius);
+  box-shadow: var(--site-shadow-sm);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.text {
+  max-width: 560px;
+}
+
+.kicker {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.8rem;
+  /* Editor blue = label/active semantics; ~6.2:1 on the wash. */
+  color: var(--site-accent-link);
+  margin: 0 0 0.75rem;
+}
+
+.title {
+  font-family: var(--ifm-font-family-headings);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  margin-bottom: 0.5rem;
+  color: var(--ifm-heading-color);
+}
+
+.desc {
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--ifm-color-content-secondary);
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  font-weight: 600;
+  transition:
+    background-color var(--motion-base) var(--motion-ease-out),
+    box-shadow var(--motion-base) var(--motion-ease-out),
+    color var(--motion-fast) var(--motion-ease-out),
+    transform var(--motion-fast) var(--motion-ease-out);
+}
+
+.btnArrow {
+  display: inline-block;
+  transition: transform var(--motion-base) var(--motion-ease-out);
+}
+
+@media (hover: hover) {
+  .btn:hover .btnArrow {
+    transform: translateX(3px);
+  }
+}
+
+@media screen and (max-width: 996px) {
+  .strip {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

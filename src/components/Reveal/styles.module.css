@@ -1,0 +1,25 @@
+/* Applied only after mount (see useInViewOnce), so content is visible
+   without JavaScript and never hidden by static CSS. */
+.pending {
+  opacity: 0;
+  transform: translateY(var(--reveal-distance));
+}
+
+.revealed {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity var(--motion-reveal) var(--motion-ease-out) var(--reveal-delay, 0ms),
+    transform var(--motion-reveal) var(--motion-ease-out) var(--reveal-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pending {
+    opacity: 1;
+    transform: none;
+  }
+
+  .revealed {
+    transition: none;
+  }
+}
