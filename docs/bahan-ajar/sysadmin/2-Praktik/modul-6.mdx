@@ -364,7 +364,7 @@ Tahap ini bertujuan memeriksa kondisi layanan serta aktivitas jaringan pada serv
 7. Periksa resolusi DNS:
 
    ```
-   dig @127.0.0.1 server.pti.test
+   dig @127.0.0.1 server.sysadmin.test
    ```
 
 8. Uji layanan web:
@@ -510,7 +510,7 @@ Pada tahap ini, mahasiswa melakukan simulasi gangguan layanan dan menerapkan lan
 5. Periksa resolusi nama domain jika website diakses menggunakan domain:
 
    ```
-   dig web.pti.test
+   dig web.sysadmin.test
    ```
 
 6. Uji akses menggunakan alamat IP:
@@ -522,7 +522,7 @@ Pada tahap ini, mahasiswa melakukan simulasi gangguan layanan dan menerapkan lan
 7. Uji akses menggunakan nama domain:
 
    ```
-   curl -I http://web.pti.test
+   curl -I http://web.sysadmin.test
    ```
 
 8. Bandingkan hasil pengujian untuk mengetahui apakah gangguan berasal dari layanan web, firewall, atau DNS.
@@ -544,7 +544,7 @@ Pada tahap ini, mahasiswa melakukan simulasi gangguan layanan dan menerapkan lan
 3. Periksa resolusi domain:
 
    ```
-   dig @127.0.0.1 web.pti.test
+   dig @127.0.0.1 web.sysadmin.test
    ```
 
 4. Jika layanan tidak aktif, periksa log:
